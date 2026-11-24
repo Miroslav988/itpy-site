@@ -11,10 +11,11 @@ export const legalMetadata = (document: LegalDocument): Metadata =>
 
 // E-mail addresses and the site's address become links; «№» stays with its number.
 function linkify(text: string): ReactNode[] {
-  return text.replace(/№ /g, "№\u00a0").split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+|https:\/\/itpy\.online\/?)/).map((part, index) => {
+  return text.replace(/№ /g, "№\u00a0").split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+|https:\/\/itpy\.online(?:\/[a-z0-9-]*)?)/).map((part, index) => {
     if (index % 2 === 0) return part;
     if (part.includes("@")) return <a key={index} href={`mailto:${part}`}>{part}</a>;
-    return <Link key={index} href="/">{part}</Link>;
+    // Addresses on this site («https://itpy.online/privacy») open the page itself.
+    return <Link key={index} href={part.replace("https://itpy.online", "") || "/"}>{part}</Link>;
   });
 }
 

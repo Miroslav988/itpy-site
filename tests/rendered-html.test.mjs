@@ -186,8 +186,8 @@ test("publishes the legal documents and links them from every page", async () =>
   const pages = {
     "/offer": [/Публичная оферта/, /Редакция от 20 ноября 2026 г\./, /2 000 рублей за одно Занятие/, /ОГРНИП 324547600178946/, /Мессенджер: \+7 913 468-35-34/],
     "/privacy": [/Политика обработки персональных данных/, /Дата публикации: 20 ноября 2026 г\./, /3\.4\. Файлы cookie и аналитика сайта/, /href="mailto:ilyand98@mail\.ru"/],
-    "/consent": [/Согласие на обработку персональных данных/, /<li>фамилия, имя, отчество;<\/li>/],
-    "/booking-consent": [/при записи на пробное занятие/, /ООО «ДИПВОЙС»/],
+    "/consent": [/Согласие на обработку персональных данных/, /<li>фамилия, имя, отчество;<\/li>/, /<a href="\/privacy">https:\/\/itpy\.online\/privacy<\/a>/],
+    "/booking-consent": [/при записи на пробное занятие/, /ООО «ДИПВОЙС»/, /<a href="\/privacy">https:\/\/itpy\.online\/privacy<\/a>/],
   };
   for (const [path, patterns] of Object.entries(pages)) {
     const response = await request(path);
