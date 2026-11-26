@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { links } from "./content";
+import { links, requisites } from "./content";
 import { CookieSettingsButton } from "./CookieConsent";
 import { consent, offer, privacy } from "./legal/documents";
 
@@ -38,6 +38,7 @@ export default function SiteFooter() {
           <CookieSettingsButton />
         </nav>
         <a href="#top">Наверх ↑</a>
+        <p className="footer-requisites">{requisites.join(" · ")}</p>
       </div>
     </footer>
   );

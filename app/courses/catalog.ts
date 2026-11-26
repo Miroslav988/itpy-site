@@ -1,5 +1,5 @@
 // Stepik catalog. To add a course, append an entry; the page groups cards by category, in the
-// order of `categories`. A new category is one more entry there (and in CategoryId).
+// order of `categories`, and within a category goes from the cheapest course to the dearest. A new category is one more entry there (and in CategoryId).
 // Spec 5: titles, covers, prices and links are confirmed by Ilia before publishing. A course
 // without `stepikId` is not on Stepik yet: its card shows «Позже» instead of a link, and it is not
 // listed as a course anywhere else (structured data, llms.txt) until the link is added.
@@ -95,7 +95,7 @@ export const allCourses: Course[] = [
     audience: "Для тех, кто хочет уверенно решать текстовые и логические задания.",
     outcomes: ["Разбирать условия без ошибок", "Выстраивать решение по шагам"],
     format: ["Видеоуроки", "Текстовая теория", "Практика"],
-    price: "899 ₽",
+    price: "499 ₽",
   },
   {
     ...draft,
@@ -107,7 +107,7 @@ export const allCourses: Course[] = [
     audience: "Для тех, кто хочет освоить Excel-формат задач ЕГЭ.",
     outcomes: ["Решать табличные номера быстро", "Проверять себя на типичных ошибках"],
     format: ["Видеоуроки", "Разборы", "Домашние задания"],
-    price: "799 ₽",
+    price: "599 ₽",
   },
   {
     ...draft,
@@ -203,7 +203,7 @@ export const allCourses: Course[] = [
     audience: "Для тех, кто хочет получить все материалы в одном месте и двигаться по полной траектории.",
     outcomes: ["Решать все основные номера экзамена", "Понимать структуру подготовки целиком"],
     format: ["Все темы", "Видеоуроки", "Теория", "Практика"],
-    price: "2990 ₽",
+    price: "4990 ₽",
   },
   {
     ...draft,
@@ -231,8 +231,12 @@ export const allCourses: Course[] = [
   },
 ];
 
-// The catalog page shows every course; the ones not on Stepik yet say «Позже».
-export const courses = allCourses;
+// Free first, a course without a price last; courses at one price keep the order above.
+const priceValue = (course: Course) =>
+  course.price === "Бесплатно" ? 0 : Number(course.price?.replace(/\D/g, "") || Number.MAX_SAFE_INTEGER);
+
+// The catalog page shows every course, cheapest first; the ones not on Stepik yet say «Позже».
+export const courses = [...allCourses].sort((a, b) => priceValue(a) - priceValue(b));
 export const shownCategories = categories.filter((category) => courses.some((course) => course.category === category.id));
 // Courses that can be opened or bought on Stepik right now.
 export const publishedCourses = allCourses.filter((course): course is Course & { stepikId: number } => course.stepikId !== null);

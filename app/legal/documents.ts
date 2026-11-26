@@ -1,4 +1,4 @@
-import { bookingConsentText, consentText, offerText, privacyText } from "./texts";
+import { consentText, offerText, privacyText } from "./texts";
 
 export type LegalDocument = {
   path: string;
@@ -40,14 +40,4 @@ export const consent: LegalDocument = {
   text: consentText,
 };
 
-// Linked from the consent checkbox of the booking form in Planerka.
-export const bookingConsent: LegalDocument = {
-  path: "/booking-consent",
-  title: "Согласие на обработку персональных данных при записи на пробное занятие",
-  short: "Согласие при записи на пробное занятие",
-  description: "Согласие на обработку персональных данных, которое даётся в форме записи на пробное занятие.",
-  dated: { label: "", date: null },
-  text: bookingConsentText,
-};
-
-export const legalDocuments = [offer, privacy, consent, bookingConsent];
+export const legalDocuments = [offer, privacy, consent];

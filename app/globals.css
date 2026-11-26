@@ -1084,6 +1084,7 @@ dialog { margin: auto; }
 }
 
 .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.footer-requisites { flex-basis: 100%; margin: 0; font-size: 14px; }
 .footer-legal a:hover,
 .footer-link-button:hover { color: var(--ink); }
 .footer-link-button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }

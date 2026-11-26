@@ -288,7 +288,7 @@ export default async function Home() {
                 <ul className="lesson-points">
                   {trialLesson.points.map((point) => <li key={point}><span className="tick" aria-hidden="true" />{point}</li>)}
                 </ul>
-                <a className="btn btn-ink btn-lg" href={trialLesson.href} target="_blank" rel="noopener noreferrer">Смотреть урок <span aria-hidden="true">↗</span></a>
+                <a className="btn btn-ink btn-lg" href={trialLesson.test} target="_blank" rel="noopener noreferrer">Пройти тест <span aria-hidden="true">↗</span></a>
               </div>
               <p className="lesson-note">
                 <Icon name="info" className="icon lesson-note-icon" />

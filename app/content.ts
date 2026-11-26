@@ -19,6 +19,9 @@ export const links = {
   officialDocs: "/media/teacher-official.webp",
 };
 
+// The sole proprietor's details for the footer; the offer lists them too (app/legal/texts.ts, section 11).
+export const requisites = ["ИП Андрианов Илья Алексеевич", "ИНН 540822174104", "ОГРНИП 324547600178946"];
+
 // The booking page shown in the dialog (app/booking/Booking.tsx).
 export const planerkaEmbed = {
   origin: "https://planerka.app",
@@ -188,6 +191,8 @@ export const reviews = Array.from({ length: 11 }, (_, index) => {
 // «Часть 6»: the recorded trial lesson and three breakdowns from the blog (by problem number).
 export const trialLesson = {
   href: links.freeLesson,
+  // «Пройти тест»: the student writes to Ilia, and he sends the diagnostic test.
+  test: links.telegramPersonal,
   points: ["Разбор реальных задач ЕГЭ", "Понятные объяснения и логика решений", "Мой подход к подготовке"],
   note: "После просмотра можно пройти диагностику знаний и подобрать формат подготовки.",
 };

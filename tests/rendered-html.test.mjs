@@ -74,6 +74,12 @@ test("server-renders the course catalog with Stepik links", async () => {
   assert.match(soon, /Курс по заданию 27/);
   assert.match(soon, /aria-disabled="true">Позже</);
   assert.doesNotMatch(soon, /href="https:\/\/stepik/);
+  // Within a category the cards go from the cheapest to the dearest.
+  const order = (titles) => titles.map((title) => html.indexOf(`>${title}</h3>`));
+  for (const titles of [["Курс по заданию 23", "Курс по заданию 24", "Вторая часть ЕГЭ"], ["Старт в ЕГЭ", "Первая часть ЕГЭ", "Полный курс ЕГЭ"]]) {
+    const positions = order(titles);
+    assert.ok(positions.every((position, i) => position > 0 && (i === 0 || position > positions[i - 1])), titles.join(" < "));
+  }
   for (const courseId of [203477, 122969, 282248]) {
     assert.match(html, new RegExp(`https://stepik\\.org/course/${courseId}/info`));
   }
@@ -184,10 +190,9 @@ test("answers unknown addresses with a real 404 page that is not indexed", async
 
 test("publishes the legal documents and links them from every page", async () => {
   const pages = {
-    "/offer": [/Публичная оферта/, /Редакция от 20 ноября 2026 г\./, /2 000 рублей за одно Занятие/, /ОГРНИП 324547600178946/, /Мессенджер: \+7 913 468-35-34/],
+    "/offer": [/Публичная оферта/, /Редакция от 20 ноября 2026 г\./, /2 000 рублей за одно Занятие/, /ОГРНИП 324547600178946/, /MAX: \+7 913 468-35-34/],
     "/privacy": [/Политика обработки персональных данных/, /Дата публикации: 20 ноября 2026 г\./, /3\.4\. Файлы cookie и аналитика сайта/, /href="mailto:ilyand98@mail\.ru"/],
     "/consent": [/Согласие на обработку персональных данных/, /<li>фамилия, имя, отчество;<\/li>/, /<a href="\/privacy">https:\/\/itpy\.online\/privacy<\/a>/],
-    "/booking-consent": [/при записи на пробное занятие/, /ООО «ДИПВОЙС»/, /<a href="\/privacy">https:\/\/itpy\.online\/privacy<\/a>/],
   };
   for (const [path, patterns] of Object.entries(pages)) {
     const response = await request(path);
@@ -199,6 +204,9 @@ test("publishes the legal documents and links them from every page", async () =>
 
   const home = await (await request("/")).text();
   for (const path of ["/offer", "/privacy", "/consent"]) assert.match(home, new RegExp(`href="${path}"`), `footer links ${path}`);
+  assert.match(home, /ИП Андрианов Илья Алексеевич · ИНН 540822174104 · ОГРНИП 324547600178946/, "footer shows the details");
+  assert.equal((await request("/booking-consent")).status, 404, "the booking consent lives in Planerka");
+  assert.match(home, /href="https:\/\/t\.me\/ilandroxxy"[^>]*>Пройти тест/, "the trial lesson asks Ilia for the test");
   assert.doesNotMatch(home, /cookie-banner|Настройки cookie/, "no cookie banner without an analytics counter");
   const environment = home.match(/id="environment".*?id="posts"/s)[0];
   assert.doesNotMatch(environment, /class="check"/, "the platform cards have no bullets");
