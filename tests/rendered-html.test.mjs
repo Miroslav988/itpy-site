@@ -238,3 +238,23 @@ test("rejects reviews for courses outside the allowlist", async () => {
   const response = await request("/api/course-reviews?course=1");
   assert.equal(response.status, 400);
 });
+
+test("the link preview image has an address that changes with the picture", async () => {
+  const html = await (await request("/")).text();
+  const url = html.match(/<meta property="og:image" content="https?:\/\/[^/"]+(\/_next\/static\/media\/og\.[^"]+\.png)"/)?.[1];
+  assert.ok(url, "og:image points to the hashed file");
+  const image = await request(url);
+  assert.equal(image.status, 200);
+  assert.equal(image.headers.get("content-type"), "image/png");
+});
+
+test("photos are light and cached for a week", async () => {
+  const html = await (await request("/")).text();
+  assert.match(html, /<img src="\/media\/teacher-avatar-small\.webp"/, "the header circle uses the small avatar");
+  assert.match(html, /<img src="\/media\/teacher-avatar\.webp"[^>]*loading="lazy"/, "the big photo waits for its dialog");
+  for (const path of ["/media/teacher-cutout.webp", "/reviews/thumbs/review-01.webp"]) {
+    const response = await request(path);
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get("cache-control"), "public, max-age=604800", path);
+  }
+});

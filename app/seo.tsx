@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Post } from "./blog/posts";
 import { faqs, formats, links, teacher } from "./content";
 import { publishedCourses, stepikUrl } from "./courses/catalog";
+import socialImage from "../public/og.png";
 
 type PageMeta = {
   path: string;
@@ -12,7 +13,10 @@ type PageMeta = {
   openGraph?: { type: "article"; publishedTime: string };
 };
 
-const defaultImage = { src: "/og.png", width: 1200, height: 630 };
+// The link preview: a shot of the home page's first screen, 1200×630. Imported, so its address
+// carries a hash of the file: messengers cache previews by image address, and a new picture
+// gets a new one.
+export const defaultImage = { src: socialImage.src, width: socialImage.width, height: socialImage.height };
 
 // Paths are relative: the root layout sets metadataBase from the site origin.
 export function pageMetadata({ path, title, description, image = defaultImage, robots, openGraph }: PageMeta): Metadata {

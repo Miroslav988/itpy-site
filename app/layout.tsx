@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, Onest } from "next/font/google";
 import { BookingProvider } from "./booking/Booking";
 import CookieConsent from "./CookieConsent";
+import { defaultImage } from "./seo";
 import { siteOrigin } from "./site";
 import "./globals.css";
 
@@ -25,7 +26,7 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const origin = await siteOrigin();
-  const socialImage = `${origin}/og.png`;
+  const socialImage = `${origin}${defaultImage.src}`;
 
   return {
     metadataBase: new URL(origin),
@@ -41,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "ITPY",
       title,
       description,
-      images: [{ url: socialImage, width: 1200, height: 630, alt: title }],
+      images: [{ url: socialImage, width: defaultImage.width, height: defaultImage.height, alt: title }],
     },
     twitter: {
       card: "summary_large_image",

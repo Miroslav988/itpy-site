@@ -34,6 +34,8 @@ export const teacher = {
   shortName: "Илья",
   role: "Подготовка к ЕГЭ по информатике",
   photo: { src: "/media/teacher-avatar.webp", width: 1254, height: 1254 },
+  // The same photo for the 48 px circle in the header, three times its size for sharp screens.
+  avatar: { src: "/media/teacher-avatar-small.webp", width: 144, height: 144 },
   // The same photo with the background removed, for the hero.
   cutout: { src: "/media/teacher-cutout.webp", width: 811, height: 1068 },
   // The polaroid in «О преподавателе».

@@ -76,7 +76,7 @@ export default function SiteHeader({ active }: SiteHeaderProps) {
                 avatarDialogRef.current?.showModal();
               }}
             >
-              <img src={teacher.photo.src} alt="" width={teacher.photo.width} height={teacher.photo.height} />
+              <img src={teacher.avatar.src} alt="" width={teacher.avatar.width} height={teacher.avatar.height} />
             </button>
             <div className="header-profile-copy">
               <Link className="header-name" href="/">{teacher.name}</Link>
@@ -143,7 +143,7 @@ export default function SiteHeader({ active }: SiteHeaderProps) {
           <span>{teacher.name}</span>
           <button className="icon-button" type="button" aria-label="Закрыть фото" onClick={() => avatarDialogRef.current?.close()}>×</button>
         </div>
-        <img src={teacher.photo.src} alt={`${teacher.name} за рабочим столом`} width={teacher.photo.width} height={teacher.photo.height} />
+        <img src={teacher.photo.src} alt={`${teacher.name} за рабочим столом`} width={teacher.photo.width} height={teacher.photo.height} loading="lazy" decoding="async" />
       </dialog>
     </>
   );
