@@ -127,6 +127,13 @@ test("shows each channel rubric with its own cards and serves post pictures", as
   // A rubric without posts gets no tab.
   assert.doesNotMatch(breakdowns, /rubric=news/);
 
+  // Phones get a bar with two dropdowns that shows the current choice.
+  const task = await (await request("/blog?task=5")).text();
+  assert.match(task, /<details class="blog-pick" name="blog-filter"><summary>[\s\S]*?class="blog-pick-value">Разборы ЕГЭ</);
+  assert.match(task, /class="blog-pick-value">№ 5</);
+  assert.match(task, /class="blog-pick-panel blog-pick-tasks"[^]*?<a (?=[^>]*aria-current="page")(?=[^>]*href="\/blog\?task=5")/);
+  assert.doesNotMatch(await (await request("/blog?rubric=python")).text(), /blog-pick-tasks/, "no task numbers outside breakdowns");
+
   const blogDir = new URL("../content/blog/media/", import.meta.url);
   const [picture] = (await readdir(blogDir)).filter((name) => name.endsWith(".jpg"));
   const response = await request(`/blog-media/${picture}`);

@@ -5,6 +5,7 @@ import SiteFooter from "../SiteFooter";
 import { Icon, PenUnderline, type IconName } from "../ui";
 import { Drawing, Strokes } from "../illustrations";
 import { links } from "../content";
+import FilterBar from "./FilterBar";
 import PostCard from "./PostCard";
 import { getPosts, rubrics, rubricsWithPosts, type Rubric } from "./posts";
 import { JsonLd, breadcrumbSchema, pageMetadata } from "../seo";
@@ -66,6 +67,20 @@ export default async function BlogPage({ searchParams }: Props) {
   const shown = posts.slice(0, page * PAGE_SIZE);
   const firstNew = (page - 1) * PAGE_SIZE;
 
+  const showTasks = (!rubric || rubric === "breakdown") && tasks.length > 0;
+  const rubricLinks = [
+    <Link href="/blog" key="all" aria-current={!rubric ? "page" : undefined}><Icon name="grid" />Все материалы</Link>,
+    ...rubricsWithPosts().map((value) => {
+      const icon = tabIcons[value];
+      return (
+        <Link href={href({ rubric: value })} key={value} aria-current={rubric === value ? "page" : undefined}>
+          {icon === "python" ? <Drawing name="python" className="tab-pic" /> : <Icon name={icon} />}
+          {rubrics[value].label}
+        </Link>
+      );
+    }),
+  ];
+
   const heading = task ? `Задание ${task}: разборы` : rubric ? rubrics[rubric].heading : "Статьи и разборы";
   const lastSpace = heading.lastIndexOf(" ");
   const origin = await siteOrigin();
@@ -91,19 +106,11 @@ export default async function BlogPage({ searchParams }: Props) {
 
             {all.length > 0 ? (
               <>
+                {/* Wide screens: the tabs and task numbers in rows. */}
                 <nav className="rubric-tabs" aria-label="Рубрики">
-                  <Link href="/blog" aria-current={!rubric ? "page" : undefined}><Icon name="grid" />Все материалы</Link>
-                  {rubricsWithPosts().map((value) => {
-                    const icon = tabIcons[value];
-                    return (
-                      <Link href={href({ rubric: value })} key={value} aria-current={rubric === value ? "page" : undefined}>
-                        {icon === "python" ? <Drawing name="python" className="tab-pic" /> : <Icon name={icon} />}
-                        {rubrics[value].label}
-                      </Link>
-                    );
-                  })}
+                  {rubricLinks}
                 </nav>
-                {(!rubric || rubric === "breakdown") && tasks.length > 0 && (
+                {showTasks && (
                   <nav className="task-filter" aria-label="Номер задания ЕГЭ">
                     <span className="task-filter-label">Номер задания:</span>
                     <Link href={href({ rubric })} aria-current={!task ? "page" : undefined}>Все</Link>
@@ -112,6 +119,34 @@ export default async function BlogPage({ searchParams }: Props) {
                     ))}
                   </nav>
                 )}
+                {/* Phones: one bar under the header with two dropdowns; it stays in view while scrolling. */}
+                <FilterBar>
+                  <details className="blog-pick" name="blog-filter">
+                    <summary>
+                      <span className="blog-pick-label">Рубрика</span>
+                      <span className="blog-pick-value">{rubric ? rubrics[rubric].label : "Все материалы"}</span>
+                      <Icon name="chevronDown" />
+                    </summary>
+                    <nav className="blog-pick-panel blog-pick-rubrics" aria-label="Рубрики">
+                      {rubricLinks}
+                    </nav>
+                  </details>
+                  {showTasks && (
+                    <details className="blog-pick" name="blog-filter">
+                      <summary>
+                        <span className="blog-pick-label">Задание</span>
+                        <span className="blog-pick-value">{task ? `№ ${task}` : "Все"}</span>
+                        <Icon name="chevronDown" />
+                      </summary>
+                      <nav className="blog-pick-panel blog-pick-tasks" aria-label="Номер задания ЕГЭ">
+                        <Link className="blog-pick-all" href={href({ rubric })} aria-current={!task ? "page" : undefined}>Все задания</Link>
+                        {tasks.map((number) => (
+                          <Link href={href({ task: number })} key={number} aria-current={task === number ? "page" : undefined} aria-label={`Задание ${number}`}>{number}</Link>
+                        ))}
+                      </nav>
+                    </details>
+                  )}
+                </FilterBar>
                 {shown.length > 0 ? (
                   <ul className="post-grid">
                     {shown.map((post, index) => (
