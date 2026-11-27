@@ -213,7 +213,13 @@ test("publishes the legal documents and links them from every page", async () =>
   for (const path of ["/offer", "/privacy", "/consent"]) assert.match(home, new RegExp(`href="${path}"`), `footer links ${path}`);
   assert.match(home, /ИП Андрианов Илья Алексеевич · ИНН 540822174104 · ОГРНИП 324547600178946/, "footer shows the details");
   assert.equal((await request("/booking-consent")).status, 404, "the booking consent lives in Planerka");
-  assert.match(home, /href="https:\/\/t\.me\/ilandroxxy"[^>]*>Пройти тест/, "the trial lesson asks Ilia for the test");
+  // The path to a request: the hero and the webinars card lead to the trial lesson block; there the
+  // test is a separate site, and the request goes to Ilia.
+  assert.match(home, /<a class="btn btn-ink btn-lg hero-lesson" href="#posts">/, "the hero leads to the lesson block");
+  assert.match(home, /<a class="btn btn-outline btn-wide" href="#posts">Получить пробный урок/, "the webinars card leads to the lesson block");
+  assert.match(home, /href="https:\/\/itpy-proftest\.vercel\.app\/"[^>]*>Пройти тест/, "the test button opens the test");
+  assert.match(home, /class="lesson-note"[^]*?href="https:\/\/t\.me\/ilandroxxy"[^>]*>Оставить заявку/, "the request goes to Ilia");
+  assert.match(home, /<img class="hero-photo" src="\/media\/teacher-hero\.webp"/, "the new photo on the first screen");
   assert.doesNotMatch(home, /cookie-banner|Настройки cookie/, "no cookie banner without an analytics counter");
   const environment = home.match(/id="environment".*?id="posts"/s)[0];
   assert.doesNotMatch(environment, /class="check"/, "the platform cards have no bullets");

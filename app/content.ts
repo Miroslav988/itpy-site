@@ -9,6 +9,8 @@ export const links = {
   planerka: "https://planerka.app/ilandroxy/first-lesson",
   // Where «Получить запись урока» leads. The channel until Ilia gives the post or bot link.
   freeLesson: "https://t.me/informatika_kege_itpy",
+  // The diagnostic test behind «Пройти тест» in the trial lesson block.
+  proftest: "https://itpy-proftest.vercel.app/",
   avito: "https://www.avito.ru/brands/i128751023",
   // The entry in Rosobrnadzor's public registry (the QR code on the extract). The extract
   // itself lists Ilia's home address, so it is not published here.
@@ -36,7 +38,9 @@ export const teacher = {
   photo: { src: "/media/teacher-avatar.webp", width: 1254, height: 1254 },
   // The same photo for the 48 px circle in the header, three times its size for sharp screens.
   avatar: { src: "/media/teacher-avatar-small.webp", width: 144, height: 144 },
-  // The same photo with the background removed, for the hero.
+  // The photo of the first screen, background removed (November 2026).
+  hero: { src: "/media/teacher-hero.webp", width: 1093, height: 1102 },
+  // The earlier cut-out photo: the cover of the trial lesson video.
   cutout: { src: "/media/teacher-cutout.webp", width: 811, height: 1068 },
   // The polaroid in «О преподавателе».
   portrait: { src: "/media/teacher-desk.webp", width: 865, height: 960 },
@@ -70,7 +74,8 @@ export type Format = {
   rows: Array<{ label: string; value: string }>;
   price: string;
   priceNote?: string;
-  action: "booking" | "telegram" | "courses";
+  // «lesson» scrolls to the trial lesson block on the same page.
+  action: "booking" | "lesson" | "courses";
   actionLabel: string;
 };
 
@@ -106,8 +111,8 @@ export const formats: Format[] = [
     ],
     price: "4 999 ₽",
     priceNote: "в месяц",
-    action: "telegram",
-    actionLabel: "Уточнить условия",
+    action: "lesson",
+    actionLabel: "Получить пробный урок",
   },
   {
     id: "recorded",
@@ -193,8 +198,9 @@ export const reviews = Array.from({ length: 11 }, (_, index) => {
 // «Часть 6»: the recorded trial lesson and three breakdowns from the blog (by problem number).
 export const trialLesson = {
   href: links.freeLesson,
-  // «Пройти тест»: the student writes to Ilia, and he sends the diagnostic test.
-  test: links.telegramPersonal,
+  // Watch the lesson, take the test, then leave a request with Ilia.
+  test: links.proftest,
+  apply: links.telegramPersonal,
   points: ["Разбор реальных задач ЕГЭ", "Понятные объяснения и логика решений", "Мой подход к подготовке"],
   note: "После просмотра можно пройти диагностику знаний и подобрать формат подготовки.",
 };

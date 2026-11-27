@@ -36,7 +36,6 @@ export default async function CoursesPage({ searchParams }: Props) {
   const { show } = await searchParams;
   const filter = shownFilters.find((item) => item.id === show);
   const filled = filter ? shownCategories.filter((category) => filter.categories.includes(category.id)) : shownCategories;
-  const hasPaid = courses.some((course) => !isFree(course));
 
   return (
     <>
@@ -57,10 +56,6 @@ export default async function CoursesPage({ searchParams }: Props) {
                   ))}
                 </nav>
               )}
-              <div className="catalog-cta">
-                <a className="btn btn-lg catalog-choose" href="#catalog">Выбрать курс <span aria-hidden="true">→</span></a>
-                {hasPaid && <p><Icon name="layers" />Есть бесплатные<br />и платные курсы</p>}
-              </div>
             </div>
             <div className="catalog-stack" aria-hidden="true">
               {heroCards.filter((card) => shownCategories.some((category) => category.id === card.category)).map((card) => (

@@ -52,7 +52,7 @@ export default async function Home() {
                 по информатике своим ученикам <mark>с 2019 года.</mark>
               </p>
               <div className="actions">
-                <a className="btn btn-ink btn-lg hero-lesson" href={links.freeLesson} target="_blank" rel="noopener noreferrer">
+                <a className="btn btn-ink btn-lg hero-lesson" href="#posts">
                   <span>Получить запись урока<br />и оценку уровня знаний</span> <span aria-hidden="true">→</span>
                 </a>
                 <a className="btn btn-outline btn-lg" href="#formats">Форматы и цены</a>
@@ -61,10 +61,10 @@ export default async function Home() {
 
             <img
               className="hero-photo"
-              src={teacher.cutout.src}
+              src={teacher.hero.src}
               alt={teacher.name}
-              width={teacher.cutout.width}
-              height={teacher.cutout.height}
+              width={teacher.hero.width}
+              height={teacher.hero.height}
               fetchPriority="high"
             />
 
@@ -127,10 +127,8 @@ export default async function Home() {
                   {format.action === "booking" && (
                     <BookingButton className="btn btn-ink btn-wide">{format.actionLabel} <span aria-hidden="true">→</span></BookingButton>
                   )}
-                  {format.action === "telegram" && (
-                    <a className="btn btn-outline btn-wide" href={links.telegramPersonal} target="_blank" rel="noopener noreferrer">
-                      {format.actionLabel} <span aria-hidden="true">↗</span>
-                    </a>
+                  {format.action === "lesson" && (
+                    <a className="btn btn-outline btn-wide" href="#posts">{format.actionLabel} <span aria-hidden="true">→</span></a>
                   )}
                   {format.action === "courses" && (
                     <Link className="btn btn-outline btn-wide" href="/courses">{format.actionLabel} <span aria-hidden="true">→</span></Link>
@@ -290,11 +288,12 @@ export default async function Home() {
                 </ul>
                 <a className="btn btn-ink btn-lg" href={trialLesson.test} target="_blank" rel="noopener noreferrer">Пройти тест <span aria-hidden="true">↗</span></a>
               </div>
-              <p className="lesson-note">
+              <div className="lesson-note">
                 <Icon name="info" className="icon lesson-note-icon" />
                 <strong>{trialLesson.note}</strong>
+                <a className="btn btn-ink" href={trialLesson.apply} target="_blank" rel="noopener noreferrer">Оставить заявку <span aria-hidden="true">↗</span></a>
                 <Strokes className="lesson-note-strokes" />
-              </p>
+              </div>
             </div>
 
             {examples.length > 0 && (
