@@ -19,6 +19,10 @@ export const links = {
   vk: "https://vk.ru/clips/informatika_kege_itpy",
   diploma: "/media/teacher-diploma.webp",
   officialDocs: "/media/teacher-official.webp",
+  // The extract from the register of sole proprietors (FNS, 27 November 2026), behind «Работаю как ИП».
+  ipExtract: "/docs/vypiska-egrip.pdf",
+  // Ilia's Telegram business link: opens a chat with him with a question already typed.
+  request: "https://t.me/m/N-TJ7vSRZmIy",
 };
 
 // The sole proprietor's details for the footer; the offer lists them too (app/legal/texts.ts, section 11).
@@ -200,7 +204,7 @@ export const trialLesson = {
   href: links.freeLesson,
   // Watch the lesson, take the test, then leave a request with Ilia.
   test: links.proftest,
-  apply: links.telegramPersonal,
+  apply: links.request,
   points: ["Разбор реальных задач ЕГЭ", "Понятные объяснения и логика решений", "Мой подход к подготовке"],
   note: "После просмотра можно пройти диагностику знаний и подобрать формат подготовки.",
 };

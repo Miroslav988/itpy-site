@@ -537,14 +537,19 @@ dialog { margin: auto; }
 }
 @media (min-width: 1100px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.62fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.74fr) minmax(0, 0.86fr);
     grid-template-areas: "copy photo card" "facts facts facts";
     align-items: center;
   }
   .hero h1 { font-size: clamp(56px, 5.2vw, 64px); }
   .hero-copy { padding-bottom: 36px; }
-  .hero-photo { left: 24px; width: 165%; max-width: none; }
-  .hero-card { margin-bottom: 36px; }
+  /* The narrow lead leaves room for the shoulder. */
+  .hero-lead { max-width: 410px; }
+  /* The photo hangs off the card's edge: its right tenth (the shoulder) goes under the card, the pencil
+     in his hand stays in view just left of it. */
+  .hero-photo { justify-self: end; width: 155%; max-width: none; margin-right: calc(-22px - 15.5%); }
+  .hero-card { margin-bottom: 36px; padding-inline: 24px; }
+  .hero-card h2 { font-size: 24px; }
 }
 
 /* Sections */

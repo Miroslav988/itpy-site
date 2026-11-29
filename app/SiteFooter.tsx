@@ -24,8 +24,8 @@ export default function SiteFooter() {
         </nav>
         <nav className="footer-col" aria-label="Документы">
           <p className="part-label">Документы</p>
-          <a href={links.diploma} target="_blank" rel="noopener noreferrer">Диплом ↗</a>
-          <a href={links.officialDocs} target="_blank" rel="noopener noreferrer">Работаю как ИП ↗</a>
+          <a href={links.diploma} target="_blank" rel="noopener noreferrer">Дипломы и&nbsp;сертификаты&nbsp;↗</a>
+          <a href={links.ipExtract} target="_blank" rel="noopener noreferrer">Работаю как ИП ↗</a>
           <a href={links.license} target="_blank" rel="noopener noreferrer">Образовательная лицензия ↗</a>
         </nav>
       </div>

@@ -218,7 +218,12 @@ test("publishes the legal documents and links them from every page", async () =>
   assert.match(home, /<a class="btn btn-ink btn-lg hero-lesson" href="#posts">/, "the hero leads to the lesson block");
   assert.match(home, /<a class="btn btn-outline btn-wide" href="#posts">Получить пробный урок/, "the webinars card leads to the lesson block");
   assert.match(home, /href="https:\/\/itpy-proftest\.vercel\.app\/"[^>]*>Пройти тест/, "the test button opens the test");
-  assert.match(home, /class="lesson-note"[^]*?href="https:\/\/t\.me\/ilandroxxy"[^>]*>Оставить заявку/, "the request goes to Ilia");
+  assert.match(home, /class="lesson-note"[^]*?href="https:\/\/t\.me\/m\/N-TJ7vSRZmIy"[^>]*>Оставить заявку/, "the request goes to Ilia, question typed");
+  assert.match(home, /href="\/media\/teacher-diploma\.webp"[^>]*>Дипломы и\sсертификаты\s↗/, "the footer names diplomas and certificates");
+  assert.match(home, /href="\/docs\/vypiska-egrip\.pdf"[^>]*>Работаю как ИП ↗/, "«Работаю как ИП» opens the register extract");
+  const extract = await request("/docs/vypiska-egrip.pdf");
+  assert.equal(extract.status, 200);
+  assert.equal(extract.headers.get("content-type"), "application/pdf");
   assert.match(home, /<img class="hero-photo" src="\/media\/teacher-hero\.webp"/, "the new photo on the first screen");
   assert.doesNotMatch(home, /cookie-banner|Настройки cookie/, "no cookie banner without an analytics counter");
   const environment = home.match(/id="environment".*?id="posts"/s)[0];
