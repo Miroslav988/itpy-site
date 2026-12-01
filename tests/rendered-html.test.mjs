@@ -219,7 +219,20 @@ test("publishes the legal documents and links them from every page", async () =>
   assert.match(home, /<a class="btn btn-outline btn-wide" href="#posts">Получить пробный урок/, "the webinars card leads to the lesson block");
   assert.match(home, /href="https:\/\/itpy-proftest\.vercel\.app\/"[^>]*>Пройти тест/, "the test button opens the test");
   assert.match(home, /class="lesson-note"[^]*?href="https:\/\/t\.me\/m\/N-TJ7vSRZmIy"[^>]*>Оставить заявку/, "the request goes to Ilia, question typed");
-  assert.match(home, /href="\/media\/teacher-diploma\.webp"[^>]*>Дипломы и\sсертификаты\s↗/, "the footer names diplomas and certificates");
+  assert.match(home, /<a href="\/diplomas">Дипломы и\sсертификаты<\/a>/, "the footer leads to the diplomas page");
+  // Seven documents, each card opens its PDF and shows its first page.
+  const diplomas = await (await request("/diplomas")).text();
+  assert.match(diplomas, /<h1 id="diplomas-title">Дипломы и сертификаты<\/h1>/);
+  assert.match(diplomas, /<link rel="canonical" href="[^"]*\/diplomas"/);
+  const files = [...diplomas.matchAll(/<h3><a href="(\/docs\/[a-z0-9-]+\.pdf)"/g)].map((match) => match[1]);
+  assert.equal(files.length, 7, "seven documents");
+  assert.match(diplomas, /Подготовка обучающихся к ЕГЭ по информатике<\/a><\/h3><p class="diploma-meta">Фоксфорд · 2023 · 72 часа/);
+  for (const file of files) {
+    const response = await request(file);
+    assert.equal(response.status, 200, file);
+    assert.equal(response.headers.get("content-type"), "application/pdf", file);
+  }
+  for (const [, src] of diplomas.matchAll(/<img src="(\/media\/diplomas\/[a-z0-9-]+\.webp)"/g)) assert.equal((await request(src)).status, 200, src);
   assert.match(home, /href="\/docs\/vypiska-egrip\.pdf"[^>]*>Работаю как ИП ↗/, "«Работаю как ИП» opens the register extract");
   const extract = await request("/docs/vypiska-egrip.pdf");
   assert.equal(extract.status, 200);

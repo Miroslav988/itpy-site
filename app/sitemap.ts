@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${origin}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${origin}/courses`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${origin}/diplomas`, changeFrequency: "yearly", priority: 0.4 },
     { url: `${origin}/blog`, lastModified: posts[0]?.date, changeFrequency: "daily", priority: 0.7 },
     ...rubricsWithPosts().map((rubric) => ({ url: `${origin}/blog?rubric=${rubric}`, changeFrequency: "weekly" as const, priority: 0.6 })),
     ...tasks.map((task) => ({ url: `${origin}/blog?task=${task}`, changeFrequency: "weekly" as const, priority: 0.6 })),

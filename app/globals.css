@@ -1579,6 +1579,31 @@ dialog { margin: auto; }
 .legal-others ul { display: grid; gap: 8px; margin-top: 10px; }
 .legal-others a { color: var(--pen); font-weight: 700; }
 
+/* Diplomas and certificates: the first page of each document on a tinted sheet of one shape (min-height: 0
+   keeps a portrait page from stretching it); the whole card opens the PDF. */
+.diplomas h2 { margin: 48px 0 20px; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.02em; }
+.diploma-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.diploma-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: 14px;
+  background: #fff;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.diploma-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.diploma-frame { display: flex; align-items: center; justify-content: center; aspect-ratio: 1.414; min-height: 0; padding: 18px; overflow: hidden; border-bottom: 1.5px solid var(--ink); background: var(--lavender); }
+.diploma-frame img { width: auto; max-width: 100%; height: auto; max-height: 100%; box-shadow: 0 2px 12px rgb(18 20 26 / 0.16); }
+.diploma-body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 18px; }
+.diploma-kind { color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.diploma-card h3 { font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; }
+.diploma-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.diploma-card h3 a:focus-visible { outline: none; }
+.diploma-card:has(a:focus-visible) { outline: 3px solid var(--pen); outline-offset: 3px; }
+.diploma-meta { margin-top: auto; padding-top: 4px; color: var(--text-2); font-size: 15px; }
+
 /* Cookie banner */
 
 .cookie-banner {
